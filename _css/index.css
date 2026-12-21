@@ -610,7 +610,7 @@ button.auto-play-last-type.active {
     max-width: 400px;
     display: flex;
     gap: 4px;
-    padding: 6px;
+    padding: 6px 6px 14px 6px;
     background: var(--card, #fff);
     border: 1px solid var(--border, #e5e7eb);
     border-bottom: none;
