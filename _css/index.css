@@ -501,7 +501,7 @@ button.auto-play-last-type.active {
     height: 4px;
     background-color: crimson;
     border-radius: 50%;
-    animation: blink 2s infinite;
+    animation: blink 1.9s infinite;
 }
 
 @keyframes blink {
