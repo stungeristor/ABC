@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=contain, minimal-ui">
+
+    <title>Word Library</title>
+
+    <!-- Generic Web App & Theme -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="icon/m-note-manifest.json">
+
+    <!-- Apple / iOS Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Generic Web App & iOS Dynamic Theme Color -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#0f172a">
+    <meta name="apple-mobile-web-app-title" content="ABC">
+    <link rel="apple-touch-icon" href="icon/m-note-icon-192.png">
+
+    <!-- Windows / Microsoft Support -->
+    <meta name="msapplication-TileColor" content="#f8fafc" media="(prefers-color-scheme: light)">
+    <meta name="msapplication-TileColor" content="#0f172a" media="(prefers-color-scheme: dark)">
+    <meta name="msapplication-TileImage" content="icon/m-note-icon-192.png">
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <!-- Standard Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icon/m-note-icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icon/m-note-icon-16.png">
+
+
+
+    <link rel="stylesheet" href="_css/index.css">
+    <script src="_js/index.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <div id="thumb-hover"></div>
+        <h1>ABC</h1>
+        <div id="app">
+            <div class="status">Loading...</div>
+        </div>
+
+        <details class="main-collapse settings-collapse">
+            <summary>Setting</summary>
+            <div class="main-content settings-content">
+                <label class="setting-field" for="default-audio-gap">
+                    <span>Audio Gap (ms)</span>
+                    <input id="default-audio-gap" name="default_audio_gap" type="number" min="0" step="50" value="1000">
+                </label>
+                <label class="setting-field" for="default-word-gap">
+                    <span>Word Gap (ms)</span>
+                    <input id="default-word-gap" name="default_word_gap" type="number" min="0" step="50" value="2000">
+                </label>
+            </div>
+        </details>
+
+    </div>
+    <div class="wide-audio-control">
+        <div class="audio-btn-prev" role="button" tabindex="0" aria-label="Previous audio"></div>
+        <div class="audio-btn-up" role="button" tabindex="0" aria-label="Up audio"></div>
+        <div class="audio-btn-next" role="button" tabindex="0" aria-label="Next audio"></div>
+        <div class="audio-btn-down" role="button" tabindex="0" aria-label="Down audio"></div>
+    </div>
+</body>
+
+</html>
