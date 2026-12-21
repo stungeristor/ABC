@@ -494,7 +494,7 @@ button.auto-play-last-type.active {
 .audio-btn.playing::after {
     content: "";
     position: absolute;
-    bottom: -0.75px;
+    bottom: -0.25px;
     left: 50%;
     transform: translateX(-50%);
     width: 4px;

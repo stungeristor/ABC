@@ -1,4 +1,4 @@
-const PRJ_ROOT = "./";
+const PRJ_ROOT = "https://stungeristor.github.io/ABC/";
 const JSON_PREFIX = PRJ_ROOT + "_data";
 const AUDIO_PREFIX = PRJ_ROOT + "_audio";
 const THUMB_PREFIX = PRJ_ROOT + "_img";
