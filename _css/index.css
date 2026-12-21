@@ -490,24 +490,27 @@ button.auto-play-last-type.active {
     box-shadow: none;
 }
 
-.audio-btn.playing {
-    transform: scale(0.9);
-}
 
 .audio-btn.playing::after {
     content: "";
     position: absolute;
-    bottom: -1.5px;
+    bottom: -0.75px;
     left: 50%;
     transform: translateX(-50%);
     width: 4px;
-    /* Dot diameter */
     height: 4px;
-    /* Dot diameter */
     background-color: crimson;
-    /* Dot color */
     border-radius: 50%;
-    /* Makes it a circle */
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
 }
 
 .audio-btn.is-empty {
