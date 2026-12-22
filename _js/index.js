@@ -691,7 +691,7 @@ function revealAudioButton(audioBtn) {
 
     const rect = audioBtn.getBoundingClientRect();
     const inViewport =
-        rect.top >= 0 &&
+        rect.top >= 44 &&
         rect.left >= 0 &&
         rect.bottom <= viewportHeight - bottomOffset &&
         rect.right <= viewportWidth;
@@ -700,7 +700,7 @@ function revealAudioButton(audioBtn) {
         if (document.activeElement !== audioBtn) {
             audioBtn.focus({ preventScroll: true });
         }
-        audioBtn.scrollIntoView({ behavior: "auto", block: "center", inline: "nearest" });
+        audioBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
     }
 }
 

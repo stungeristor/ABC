@@ -1,6 +1,10 @@
 :root {
     --bg: #f5f6fa;
     --card: #ffffff;
+
+    --item-odd-bg: #fff;
+    --item-even-bg: #eee;
+    
     --text: #252a34;
     --border: #e5e7eb;
 }
@@ -416,6 +420,14 @@ button.auto-play-last-type.active {
     font-size: clamp(8px, 1.4vw, 11px);
 }
 
+.full-letter:has(.audio-btn.playing),
+.full-number:has(.audio-btn.playing),
+.full-word:has(.audio-btn.playing) {
+    border-color: crimson;
+}
+
+
+
 /* =========================
    AUDIO CONTROLS
 ========================= */
@@ -450,6 +462,9 @@ button.auto-play-last-type.active {
     -webkit-user-select: none;
     user-select: none;
     position: relative;
+
+    scroll-margin-bottom: 68px;
+    scroll-margin-top: 50px;
 }
 
 .full-number .audio-btn {
