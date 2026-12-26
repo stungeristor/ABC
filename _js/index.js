@@ -2,7 +2,7 @@ const PRJ_ROOT = "https://stungeristor.github.io/ABC/";
 const JSON_PREFIX = PRJ_ROOT + "_data";
 const AUDIO_PREFIX = PRJ_ROOT + "_audio";
 const THUMB_PREFIX = PRJ_ROOT + "_img";
-const AUDIO_FILE_TYPE = ".mp3";
+const AUDIO_FILE_TYPE = ".m4a";
 
 const ALPHABET_AUDIO_LINK = `${AUDIO_PREFIX}/alphabet_audio`;
 const NUMBER_AUDIO_LINK = `${AUDIO_PREFIX}/number_audio`;
