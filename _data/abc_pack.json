@@ -1,0 +1,604 @@
+{
+    "Pack ABC": {
+        "alarm": [
+            0,
+            2541,
+            null,
+            5108
+        ],
+        "artistic": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "beautiful": [
+            0,
+            1939,
+            null,
+            4350
+        ],
+        "belch": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "bellow": [
+            0,
+            2541,
+            null,
+            5108
+        ],
+        "between": [
+            0,
+            1986,
+            null,
+            4240
+        ],
+        "blend": [
+            0,
+            1705,
+            null,
+            3593
+        ],
+        "bounce": [
+            0,
+            1805,
+            null,
+            3902
+        ],
+        "camouflage": [
+            0,
+            2011,
+            null,
+            4578
+        ],
+        "celebrate": [
+            0,
+            1862,
+            null,
+            4168
+        ],
+        "clumsy": [
+            0,
+            1993,
+            null,
+            4195
+        ],
+        "contagious": [
+            0,
+            1888,
+            null,
+            4795
+        ],
+        "contraption": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "cooperate": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "courage": [
+            0,
+            1705,
+            null,
+            4272
+        ],
+        "cram": [
+            0,
+            1783,
+            null,
+            3932
+        ],
+        "decorate": [
+            0,
+            1940,
+            null,
+            4507
+        ],
+        "demolish": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "disguise": [
+            0,
+            1987,
+            null,
+            4763
+        ],
+        "dizzy": [
+            0,
+            1575,
+            null,
+            3829
+        ],
+        "dye": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "electricity": [
+            0,
+            2042,
+            null,
+            4714
+        ],
+        "exercise": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "experiment": [
+            0,
+            2541,
+            null,
+            6571
+        ],
+        "famished": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "fireworks": [
+            0,
+            1888,
+            null,
+            4325
+        ],
+        "flexible": [
+            0,
+            2002,
+            null,
+            4282
+        ],
+        "float": [
+            0,
+            1575,
+            null,
+            3515
+        ],
+        "flop": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "fluffy": [
+            0,
+            1758,
+            null,
+            4430
+        ],
+        "forgive": [
+            0,
+            1653,
+            null,
+            4090
+        ],
+        "gargantuan": [
+            0,
+            2541,
+            null,
+            6571
+        ],
+        "gargle": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "glow": [
+            0,
+            1731,
+            null,
+            3933
+        ],
+        "graceful": [
+            0,
+            1862,
+            null,
+            4090
+        ],
+        "handy": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "harvest": [
+            0,
+            1810,
+            null,
+            4012
+        ],
+        "hilarious": [
+            0,
+            2541,
+            null,
+            6571
+        ],
+        "invention": [
+            0,
+            2228,
+            null,
+            4665
+        ],
+        "invisible": [
+            0,
+            2541,
+            null,
+            6571
+        ],
+        "itchy": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "journey": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "juggle": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "jumble": [
+            0,
+            1850,
+            null,
+            3947
+        ],
+        "kazoo": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "kind": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "lick": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "lopsided": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "magician": [
+            0,
+            1889,
+            null,
+            4352
+        ],
+        "magnify": [
+            0,
+            2228,
+            null,
+            4795
+        ],
+        "melt": [
+            0,
+            1705,
+            null,
+            4325
+        ],
+        "minuscule": [
+            0,
+            2052,
+            null,
+            4515
+        ],
+        "multiply": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "musician": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "naughty": [
+            0,
+            1718,
+            null,
+            3920
+        ],
+        "nibble": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "nightmare": [
+            0,
+            1971,
+            null,
+            4329
+        ],
+        "nosey": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "odor": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "opera": [
+            0,
+            2541,
+            null,
+            6571
+        ],
+        "pester": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "portrait": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "powerful": [
+            0,
+            1967,
+            null,
+            4404
+        ],
+        "prank": [
+            0,
+            1679,
+            null,
+            3776
+        ],
+        "quarrel": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "quartet": [
+            0,
+            1738,
+            null,
+            4096
+        ],
+        "question": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "rainstorm": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "recycle": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "reflection": [
+            0,
+            2080,
+            null,
+            4595
+        ],
+        "refreshing": [
+            0,
+            2074,
+            null,
+            4615
+        ],
+        "rescue": [
+            0,
+            2037,
+            null,
+            4369
+        ],
+        "ruckus": [
+            0,
+            1810,
+            null,
+            4012
+        ],
+        "scary": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "scrumptious": [
+            0,
+            2515,
+            null,
+            5317
+        ],
+        "shadow": [
+            0,
+            1950,
+            null,
+            4178
+        ],
+        "squeegee": [
+            0,
+            2066,
+            null,
+            4424
+        ],
+        "squeeze": [
+            0,
+            1940,
+            null,
+            4873
+        ],
+        "steam": [
+            0,
+            1996,
+            null,
+            4145
+        ],
+        "sticky": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "stupendous": [
+            0,
+            2003,
+            null,
+            4623
+        ],
+        "submerge": [
+            0,
+            1936,
+            null,
+            4477
+        ],
+        "tangle": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "tickle": [
+            0,
+            1799,
+            null,
+            3948
+        ],
+        "timid": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "umbrella": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "underneath": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "vacuum": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "vegetable": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "wave": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "whisper": [
+            0,
+            1801,
+            null,
+            4081
+        ],
+        "wiggle": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "x-ray": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "xylophone": [
+            0,
+            2541,
+            null,
+            6571
+        ],
+        "yawn": [
+            0,
+            1705,
+            null,
+            4507
+        ],
+        "yodel": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "yucky": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "zap": [
+            0,
+            1705,
+            null,
+            4011
+        ],
+        "zigzag": [
+            0,
+            2541,
+            null,
+            5082
+        ],
+        "zipper": [
+            0,
+            2541,
+            null,
+            5082
+        ]
+    }
+}
