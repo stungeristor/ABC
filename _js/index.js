@@ -342,39 +342,43 @@ async function showThumbHover(word, packName, audioBtn) {
         return;
     }
 
-    const fullWordRect = fullWord.getBoundingClientRect();
-    const targetAudioBtnRect = targetAudioBtn.getBoundingClientRect();
-    const summaryRect = summary.getBoundingClientRect();
+    const applyThumbPosition = () => {
+        const fullWordRect = fullWord.getBoundingClientRect();
+        const targetAudioBtnRect = targetAudioBtn.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
 
-    const scrollY = window.scrollY;
-    const scrollX = window.scrollX;
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const scrollY = window.scrollY;
+        const scrollX = window.scrollX;
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
-    const width = targetAudioBtnRect.right - fullWordRect.left;
-    const clampedWidth = Math.min(300, Math.max(180, width));
-    const estimatedHeight = clampedWidth / 1.5;
+        const width = targetAudioBtnRect.right - fullWordRect.left;
+        const clampedWidth = Math.min(300, Math.max(180, width));
+        const estimatedHeight = clampedWidth / 1.5;
 
-    thumbHover.style.left = `${fullWordRect.left + scrollX}px`;
-    thumbHover.style.width = `${width}px`;
+        const spaceTop = fullWordRect.top - summaryRect.bottom;
+        const spaceBottom = viewportHeight - fullWordRect.bottom;
+        const useTopView = spaceBottom < -20 || spaceTop < Math.min(spaceBottom, 180 / 1.5, width / 1.5);
 
-    const spaceTop = fullWordRect.top - summaryRect.bottom;
-    const spaceBottom = viewportHeight - fullWordRect.bottom;
+        thumbHover.style.left = `${fullWordRect.left + scrollX}px`;
+        thumbHover.style.width = `${width}px`;
 
-    const useTopView = spaceBottom < -20 || spaceTop < Math.min(spaceBottom, 180 / 1.5, width / 1.5);
+        if (useTopView) {
+            thumbHover.style.top = `${fullWordRect.top + scrollY}px`;
+            thumbHover.style.transform = "none";
 
-    if (useTopView) {
-        thumbHover.style.top = `${fullWordRect.top + scrollY}px`;
+            thumbHover.classList.add("top-view");
+            thumbHover.classList.remove("bottom-view");
+        } else {
+            thumbHover.style.top = `${fullWordRect.bottom + scrollY - estimatedHeight}px`;
+            thumbHover.style.transform = "none";
 
-        thumbHover.classList.add("top-view");
-        thumbHover.classList.remove("bottom-view");
-    } else {
-        thumbHover.style.top = `${fullWordRect.bottom + scrollY - estimatedHeight}px`;
-
-        thumbHover.classList.remove("top-view");
-        thumbHover.classList.add("bottom-view");
-    }
+            thumbHover.classList.remove("top-view");
+            thumbHover.classList.add("bottom-view");
+        }
+    };
 
     const ensureThumbInView = () => {
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
         const wideBar = document.querySelector(".wide-audio-control");
         const bottomOffset = wideBar ? wideBar.getBoundingClientRect().height : 0;
         const rect = thumbHover.getBoundingClientRect();
@@ -391,6 +395,8 @@ async function showThumbHover(word, packName, audioBtn) {
         }
     };
 
+    applyThumbPosition();
+
     const imageUrl = `${thumbLink}/${encodeURIComponent(word)}_thumb.jpg`;
 
     if (lastImageUrl !== imageUrl) {
@@ -405,6 +411,7 @@ async function showThumbHover(word, packName, audioBtn) {
             const img = new Image();
 
             img.onload = () => {
+                applyThumbPosition();
                 thumbHover.style.backgroundImage = `url("${objectUrl}")`;
                 thumbHover.style.display = "block";
                 ensureThumbInView();
@@ -420,10 +427,12 @@ async function showThumbHover(word, packName, audioBtn) {
             hideThumbHover();
         }
     } else {
+        applyThumbPosition();
         thumbHover.style.display = "block";
         ensureThumbInView();
     }
 }
+
 
 
 
