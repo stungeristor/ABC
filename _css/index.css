@@ -217,7 +217,7 @@ summary::before {
 .main-collapse>summary {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 19;
     background: #fff;
     border-radius: 9px;
 }
@@ -241,6 +241,9 @@ summary::before {
 }
 
 
+details:has(.audio-btn.last-play) > summary {
+  z-index: 21;
+}
 
 
 
@@ -565,7 +568,7 @@ button.auto-play-last-type.active {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    z-index: 18;
+    z-index: 20;
     display: none;
     pointer-events: none;
 }
