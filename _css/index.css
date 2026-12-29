@@ -142,7 +142,6 @@ details.main-collapse.settings-collapse .setting-field input[type="number"]:inva
     cursor: pointer;
     background: #fff;
     list-style: none;
-    position: relative;
 }
 
 .main-collapse>summary::-webkit-details-marker {
@@ -171,7 +170,6 @@ details.main-collapse.settings-collapse .setting-field input[type="number"]:inva
     background: #f8f9fc;
     cursor: pointer;
     list-style: none;
-    position: relative;
 }
 
 .sub-collapse>summary::-webkit-details-marker {
@@ -214,6 +212,7 @@ summary::before {
     overflow: visible;
 }
 
+
 .main-collapse>summary {
     position: sticky;
     top: 0;
@@ -229,8 +228,8 @@ summary::before {
 
 .sub-collapse>summary {
     position: sticky;
-    top: 44px;
-    z-index: 19;
+    top: 44px ;
+    z-index: 18;
     background: #f8f9fc;
     border-radius: 7px;
 }
@@ -238,11 +237,6 @@ summary::before {
 .sub-collapse[open]>summary {
     border-radius: 7px 7px 0 0;
     border-bottom: 1px solid var(--border);
-}
-
-
-details:has(.audio-btn.last-play) > summary {
-  z-index: 21;
 }
 
 
@@ -446,7 +440,7 @@ button.auto-play-last-type.active {
     user-select: none;
     position: relative;
 
-    scroll-margin-top: 50px;
+    scroll-margin-top: 92px;
     scroll-margin-bottom: 68px;
 }
 
@@ -571,6 +565,9 @@ button.auto-play-last-type.active {
     z-index: 20;
     display: none;
     pointer-events: none;
+
+    scroll-margin-top: 92px;
+    scroll-margin-bottom: 68px;
 }
 
 #thumb-hover.playing {

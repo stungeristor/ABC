@@ -322,84 +322,81 @@ async function showThumbHover(word, packName, audioBtn) {
         return;
     }
 
-    // Find the .full-word element from the grandparent of audioBtn
     const fullWord = audioBtn.parentElement?.parentElement
         ?.closest(".full-word");
-
     if (!fullWord) {
         hideThumbHover();
         return;
     }
 
-    // Get the first .audio-btn inside .full-word
     const targetAudioBtn = fullWord.querySelector(".audio-btn");
-
     if (!targetAudioBtn) {
         hideThumbHover();
         return;
     }
 
-
-
-
-
-
-
-    // Find the parent details element and its summary
     const details = audioBtn.closest("details");
     const summary = details?.querySelector("summary");
-
     if (!summary) {
         hideThumbHover();
         return;
     }
 
-    // Get element positions relative to the viewport
     const fullWordRect = fullWord.getBoundingClientRect();
     const targetAudioBtnRect = targetAudioBtn.getBoundingClientRect();
     const summaryRect = summary.getBoundingClientRect();
 
     const scrollY = window.scrollY;
     const scrollX = window.scrollX;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
 
-    // Calculate thumbHover dimensions
     const width = targetAudioBtnRect.right - fullWordRect.left;
 
-    thumbHover.style.position = "absolute";
     thumbHover.style.left = `${fullWordRect.left + scrollX}px`;
     thumbHover.style.width = `${width}px`;
 
-    // Calculate available space above and below .full-word
     const spaceTop = fullWordRect.top - summaryRect.bottom;
-    const spaceBottom = window.innerHeight - fullWordRect.bottom;
+    const spaceBottom = viewportHeight - fullWordRect.bottom;
 
-    // Position thumbHover
-    if (spaceTop < spaceBottom) {
+    const useTopView = spaceBottom < 0 || spaceTop < Math.min(spaceBottom, 180 / 1.5, width / 1.5);
+
+    if (useTopView) {
         thumbHover.style.top = `${fullWordRect.top + scrollY}px`;
         thumbHover.style.bottom = "auto";
 
-        thumbHover.classList.add('top-view');
-        thumbHover.classList.remove('bottom-view');
+        thumbHover.classList.add("top-view");
+        thumbHover.classList.remove("bottom-view");
     } else {
         thumbHover.style.bottom = "auto";
         thumbHover.style.top = `${fullWordRect.bottom + scrollY - thumbHover.offsetHeight}px`;
 
-        thumbHover.classList.remove('top-view');
-        thumbHover.classList.add('bottom-view');
+        thumbHover.classList.remove("top-view");
+        thumbHover.classList.add("bottom-view");
     }
 
+    const ensureThumbInView = () => {
+        const wideBar = document.querySelector(".wide-audio-control");
+        const bottomOffset = wideBar ? wideBar.getBoundingClientRect().height : 0;
+        const rect = thumbHover.getBoundingClientRect();
+        const isFullyVisible =
+            rect.top >= 88 &&
+            rect.bottom <= viewportHeight - bottomOffset &&
+            rect.left >= 0 &&
+            rect.right <= viewportWidth;
 
-
-
-
-
-
-
+        if (!isFullyVisible) {
+            thumbHover.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+                inline: "nearest"
+            });
+        }
+    };
 
     const imageUrl = `${thumbLink}/${encodeURIComponent(word)}_thumb.jpg`;
 
     if (lastImageUrl !== imageUrl) {
-        // Hide immediately while loading
         thumbHover.style.display = "none";
         thumbHover.style.backgroundImage = "none";
 
@@ -413,6 +410,7 @@ async function showThumbHover(word, packName, audioBtn) {
             img.onload = () => {
                 thumbHover.style.backgroundImage = `url("${objectUrl}")`;
                 thumbHover.style.display = "block";
+                ensureThumbInView();
             };
 
             img.onerror = () => {
@@ -424,11 +422,13 @@ async function showThumbHover(word, packName, audioBtn) {
         } catch {
             hideThumbHover();
         }
-    }
-    else {
+    } else {
         thumbHover.style.display = "block";
+        ensureThumbInView();
     }
 }
+
+
 
 function hideThumbHover() {
     const thumbHover = document.querySelector("#thumb-hover");
@@ -797,7 +797,7 @@ function revealAudioButton(audioBtn) {
 
     const rect = audioBtn.getBoundingClientRect();
     const inViewport =
-        rect.top >= 44 &&
+        rect.top >= 88 &&
         rect.left >= 0 &&
         rect.bottom <= viewportHeight - bottomOffset &&
         rect.right <= viewportWidth;
