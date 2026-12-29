@@ -349,7 +349,6 @@ async function showThumbHover(word, packName, audioBtn) {
     const scrollY = window.scrollY;
     const scrollX = window.scrollX;
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
 
     const width = targetAudioBtnRect.right - fullWordRect.left;
     const clampedWidth = Math.min(300, Math.max(180, width));
@@ -361,16 +360,14 @@ async function showThumbHover(word, packName, audioBtn) {
     const spaceTop = fullWordRect.top - summaryRect.bottom;
     const spaceBottom = viewportHeight - fullWordRect.bottom;
 
-    const useTopView = spaceBottom < 0 || spaceTop < Math.min(spaceBottom, 180 / 1.5, width / 1.5);
+    const useTopView = spaceBottom < -20 || spaceTop < Math.min(spaceBottom, 180 / 1.5, width / 1.5);
 
     if (useTopView) {
         thumbHover.style.top = `${fullWordRect.top + scrollY}px`;
-        thumbHover.style.bottom = "auto";
 
         thumbHover.classList.add("top-view");
         thumbHover.classList.remove("bottom-view");
     } else {
-        thumbHover.style.bottom = "auto";
         thumbHover.style.top = `${fullWordRect.bottom + scrollY - estimatedHeight}px`;
 
         thumbHover.classList.remove("top-view");
@@ -383,9 +380,7 @@ async function showThumbHover(word, packName, audioBtn) {
         const rect = thumbHover.getBoundingClientRect();
         const isFullyVisible =
             rect.top >= 88 &&
-            rect.bottom <= viewportHeight - bottomOffset &&
-            rect.left >= 0 &&
-            rect.right <= viewportWidth;
+            rect.bottom <= viewportHeight - bottomOffset;
 
         if (!isFullyVisible) {
             thumbHover.scrollIntoView({
@@ -796,14 +791,11 @@ function revealAudioButton(audioBtn) {
     const wideBar = document.querySelector(".wide-audio-control");
     const bottomOffset = wideBar ? wideBar.getBoundingClientRect().height : 0;
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
 
     const rect = audioBtn.getBoundingClientRect();
     const inViewport =
         rect.top >= 88 &&
-        rect.left >= 0 &&
-        rect.bottom <= viewportHeight - bottomOffset &&
-        rect.right <= viewportWidth;
+        rect.bottom <= viewportHeight - bottomOffset;
 
     if (!inViewport) {
         if (document.activeElement !== audioBtn) {
