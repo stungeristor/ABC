@@ -310,9 +310,11 @@ function getSegmentRange(timestamps, index) {
 // THUMB HOVER
 // =========================
 
-async function showThumbHover(word, packName) {
+let lastImageUrl;
+
+async function showThumbHover(word, packName, audioBtn) {
     const thumbHover = document.querySelector("#thumb-hover");
-    if (!thumbHover) return;
+    if (!thumbHover || !audioBtn) return;
 
     const thumbLink = getThumbLink(word, packName);
     if (!thumbLink) {
@@ -320,23 +322,111 @@ async function showThumbHover(word, packName) {
         return;
     }
 
+    // Find the .full-word element from the grandparent of audioBtn
+    const fullWord = audioBtn.parentElement?.parentElement
+        ?.closest(".full-word");
+
+    if (!fullWord) {
+        hideThumbHover();
+        return;
+    }
+
+    // Get the first .audio-btn inside .full-word
+    const targetAudioBtn = fullWord.querySelector(".audio-btn");
+
+    if (!targetAudioBtn) {
+        hideThumbHover();
+        return;
+    }
+
+
+
+
+
+
+
+    // Find the parent details element and its summary
+    const details = audioBtn.closest("details");
+    const summary = details?.querySelector("summary");
+
+    if (!summary) {
+        hideThumbHover();
+        return;
+    }
+
+    // Get element positions relative to the viewport
+    const fullWordRect = fullWord.getBoundingClientRect();
+    const targetAudioBtnRect = targetAudioBtn.getBoundingClientRect();
+    const summaryRect = summary.getBoundingClientRect();
+
+    const scrollY = window.scrollY;
+    const scrollX = window.scrollX;
+
+    // Calculate thumbHover dimensions
+    const width = targetAudioBtnRect.right - fullWordRect.left;
+
+    thumbHover.style.position = "absolute";
+    thumbHover.style.left = `${fullWordRect.left + scrollX}px`;
+    thumbHover.style.width = `${width}px`;
+
+    // Calculate available space above and below .full-word
+    const spaceTop = fullWordRect.top - summaryRect.bottom;
+    const spaceBottom = window.innerHeight - fullWordRect.bottom;
+
+    // Position thumbHover
+    if (spaceTop < spaceBottom) {
+        thumbHover.style.top = `${fullWordRect.top + scrollY}px`;
+        thumbHover.style.bottom = "auto";
+
+        thumbHover.classList.add('top-view');
+        thumbHover.classList.remove('bottom-view');
+    } else {
+        thumbHover.style.bottom = "auto";
+        thumbHover.style.top = `${fullWordRect.bottom + scrollY - thumbHover.offsetHeight}px`;
+
+        thumbHover.classList.remove('top-view');
+        thumbHover.classList.add('bottom-view');
+    }
+
+
+
+
+
+
+
+
+
     const imageUrl = `${thumbLink}/${encodeURIComponent(word)}_thumb.jpg`;
 
-    try {
-        const blob = await fetchAndCacheMedia(imageUrl);
-        const objectUrl = URL.createObjectURL(blob);
-        const img = new Image();
-        img.onload = () => {
-            thumbHover.style.backgroundImage = `url("${objectUrl}")`;
-            thumbHover.style.display = "block";
-        };
-        img.onerror = () => {
-            URL.revokeObjectURL(objectUrl);
+    if (lastImageUrl !== imageUrl) {
+        // Hide immediately while loading
+        thumbHover.style.display = "none";
+        thumbHover.style.backgroundImage = "none";
+
+        lastImageUrl = imageUrl;
+
+        try {
+            const blob = await fetchAndCacheMedia(imageUrl);
+            const objectUrl = URL.createObjectURL(blob);
+            const img = new Image();
+
+            img.onload = () => {
+                thumbHover.style.backgroundImage = `url("${objectUrl}")`;
+                thumbHover.style.display = "block";
+            };
+
+            img.onerror = () => {
+                URL.revokeObjectURL(objectUrl);
+                hideThumbHover();
+            };
+
+            img.src = objectUrl;
+        } catch {
             hideThumbHover();
-        };
-        img.src = objectUrl;
-    } catch {
-        hideThumbHover();
+        }
+    }
+    else {
+        thumbHover.style.display = "block";
     }
 }
 
@@ -344,7 +434,6 @@ function hideThumbHover() {
     const thumbHover = document.querySelector("#thumb-hover");
     if (!thumbHover) return;
     thumbHover.style.display = "none";
-    thumbHover.style.backgroundImage = "none";
 }
 
 // =========================
@@ -430,7 +519,14 @@ function getAudioTypeClass(button) {
 
 function recordAudioContext(button, isRealPlay = true) {
     if (!button) return;
-    if (isRealPlay) lastAudioButton = button;
+    if (isRealPlay) {
+        if (lastAudioButton) {
+            lastAudioButton.classList.remove('last-play');
+        }
+        lastAudioButton = button;
+        lastAudioButton.classList.add('last-play');
+    }
+
     const parent = button.closest(".audio-controls");
     if (parent) lastAudioControlsParent = parent;
     const typeClass = getAudioTypeClass(button);
@@ -530,7 +626,7 @@ function playAudioButtonDirect(audioBtn) {
         const range = getSegmentRange(timestamps, type.index);
         const src = getAudioUrl(word, packName);
         if (!range || !src) return Promise.resolve("missing");
-        if (type.index === 3) showThumbHover(word, packName);
+        if (type.index === 3) showThumbHover(word, packName, audioBtn);
         else hideThumbHover();
         return playUrlSegment(src, range, audioBtn);
     }
@@ -595,15 +691,23 @@ audioPlayer.addEventListener("playing", () => {
     }
 });
 
-audioPlayer.addEventListener("ended", () => clearCurrentButton("done"));
+audioPlayer.addEventListener("ended", () => {
+    clearCurrentButton("done");
+    document.querySelector("#thumb-hover")?.classList.remove("playing");
+});
 
 audioPlayer.addEventListener("pause", () => {
     clearSegmentGuards();
+
     if (currentButton) currentButton.classList.remove("playing");
+
+    document.querySelector("#thumb-hover")?.classList.remove("playing");
 });
 
 audioPlayer.addEventListener("play", () => {
     if (currentButton) currentButton.classList.add("playing");
+
+    document.querySelector("#thumb-hover")?.classList.add("playing");
 });
 
 // =========================
@@ -1245,7 +1349,7 @@ document.addEventListener("click", event => {
             const typeIndex = Number(audioBtn.dataset.typeIndex);
             const type = wordAudioTypes[typeIndex];
             if (type) {
-                if (type.index === 3) showThumbHover(word, packName);
+                if (type.index === 3) showThumbHover(word, packName, audioBtn);
                 else hideThumbHover();
                 playAudio(word, type, audioBtn, packName);
             }
