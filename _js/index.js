@@ -352,6 +352,8 @@ async function showThumbHover(word, packName, audioBtn) {
     const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
 
     const width = targetAudioBtnRect.right - fullWordRect.left;
+    const clampedWidth = Math.min(300, Math.max(180, width));
+    const estimatedHeight = clampedWidth / 1.5;
 
     thumbHover.style.left = `${fullWordRect.left + scrollX}px`;
     thumbHover.style.width = `${width}px`;
@@ -369,7 +371,7 @@ async function showThumbHover(word, packName, audioBtn) {
         thumbHover.classList.remove("bottom-view");
     } else {
         thumbHover.style.bottom = "auto";
-        thumbHover.style.top = `${fullWordRect.bottom + scrollY - thumbHover.offsetHeight}px`;
+        thumbHover.style.top = `${fullWordRect.bottom + scrollY - estimatedHeight}px`;
 
         thumbHover.classList.remove("top-view");
         thumbHover.classList.add("bottom-view");
@@ -427,6 +429,7 @@ async function showThumbHover(word, packName, audioBtn) {
         ensureThumbInView();
     }
 }
+
 
 
 
