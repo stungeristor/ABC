@@ -349,15 +349,13 @@ async function showThumbHover(word, packName, audioBtn) {
 
         const scrollY = window.scrollY;
         const scrollX = window.scrollX;
-        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
         const width = targetAudioBtnRect.right - fullWordRect.left;
         const clampedWidth = Math.min(300, Math.max(180, width));
         const estimatedHeight = clampedWidth / 1.5;
 
-        const spaceTop = fullWordRect.top - summaryRect.bottom;
-        const spaceBottom = viewportHeight - fullWordRect.bottom;
-        const useTopView = spaceBottom < -20 || spaceTop < Math.min(spaceBottom, 180 / 1.5, width / 1.5);
+        const spaceTop = fullWordRect.bottom - summaryRect.bottom;
+        const useTopView = spaceTop < estimatedHeight;
 
         thumbHover.style.left = `${fullWordRect.left + scrollX}px`;
         thumbHover.style.width = `${width}px`;
