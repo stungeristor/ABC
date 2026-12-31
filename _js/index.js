@@ -827,7 +827,7 @@ function shuffleDetailsList(shuffleBtn) {
 }
 
 function setAutoPlayButtonStates(activeBtn) {
-    document.querySelectorAll("button.auto-play-full, button.auto-play-all, button.auto-play-last-type").forEach(btn => {
+    document.querySelectorAll("button.auto-play-full, button.auto-play-last-type").forEach(btn => {
         btn.classList.remove("active");
         btn.classList.remove("auto-play");
     });
@@ -1141,40 +1141,63 @@ function getUniqueWordMap() {
     return wordMap;
 }
 
-function createCollapse(title, content, className, hideShuffle = true) {
+function createCollapse(title, contentOrFactory, className, hideShuffle = true) {
     const details = document.createElement("details");
     details.className = className;
 
     const summary = document.createElement("summary");
     summary.textContent = title;
 
+    let funcWrap;
+
     if (!hideShuffle) {
+        funcWrap = document.createElement("div");
+        funcWrap.className = "summary-func-btn";
+
         const autoPlayLastTypeBtn = document.createElement("button");
         autoPlayLastTypeBtn.type = "button";
         autoPlayLastTypeBtn.className = "auto-play-last-type";
         autoPlayLastTypeBtn.title = "Auto Play Last Type";
         autoPlayLastTypeBtn.setAttribute("aria-label", "Auto Play Last Type");
-        summary.appendChild(autoPlayLastTypeBtn);
+        funcWrap.appendChild(autoPlayLastTypeBtn);
 
         const autoPlayFullBtn = document.createElement("button");
         autoPlayFullBtn.type = "button";
         autoPlayFullBtn.className = "auto-play-full";
         autoPlayFullBtn.title = "Auto Play Full";
         autoPlayFullBtn.setAttribute("aria-label", "Auto Play Full");
-        summary.appendChild(autoPlayFullBtn);
+        funcWrap.appendChild(autoPlayFullBtn);
 
         const shuffleBtn = document.createElement("button");
         shuffleBtn.type = "button";
         shuffleBtn.className = "shuffle-btn";
         shuffleBtn.title = "Shuffle";
         shuffleBtn.setAttribute("aria-label", "Shuffle");
-        summary.appendChild(shuffleBtn);
+        funcWrap.appendChild(shuffleBtn);
+
+        summary.appendChild(funcWrap);
     }
 
     details.appendChild(summary);
-    details.appendChild(content);
+
+    if (typeof contentOrFactory === "function") {
+        const onToggle = () => {
+            if (!details.open) return;
+            details.removeEventListener("toggle", onToggle);
+            funcWrap?.classList.add("active");
+            const node = contentOrFactory();
+            if (node) details.appendChild(node);
+        };
+        details.addEventListener("toggle", onToggle);
+    }
+    else if (contentOrFactory) {
+        details.appendChild(contentOrFactory);
+    }
+
     return details;
 }
+
+
 
 function renderByPack() {
     const container = document.createElement("div");
@@ -1185,8 +1208,7 @@ function renderByPack() {
         .forEach(([packName, wordsObj]) => {
             if (!wordsObj || typeof wordsObj !== "object" || Array.isArray(wordsObj)) return;
             const entries = Object.entries(wordsObj);
-            const content = createWordList(entries, packName);
-            container.appendChild(createCollapse(`${packName} (${entries.length})`, content, "sub-collapse", false));
+            container.appendChild(createCollapse(`${packName} (${entries.length})`, () => createWordList(entries, packName), "sub-collapse", false));
         });
 
     return container;
@@ -1247,12 +1269,12 @@ function renderPage() {
     const app = root.querySelector("#app");
     app.innerHTML = "";
 
-    app.appendChild(createCollapse("Alphabet", renderAlphabet(), "main-collapse alphabet-collapse", false));
-    app.appendChild(createCollapse("1-100", renderNumbers1To100(), "main-collapse number-collapse", false));
+    app.appendChild(createCollapse("Alphabet", () => renderAlphabet(), "main-collapse alphabet-collapse", false));
+    app.appendChild(createCollapse("1-100", () => renderNumbers1To100(), "main-collapse number-collapse", false));
 
-    app.appendChild(createCollapse("All Words", renderAll(), "main-collapse", false));
-    app.appendChild(createCollapse("By Packs", renderByPack(), "main-collapse"));
-    app.appendChild(createCollapse("By A-Z", renderAZ(), "main-collapse"));
+    app.appendChild(createCollapse("All Words", () => renderAll(), "main-collapse", false));
+    app.appendChild(createCollapse("By Packs", () => renderByPack(), "main-collapse"));
+    app.appendChild(createCollapse("By A-Z", () => renderAZ(), "main-collapse"));
 
     if (thumbHover && thumbHover.parentElement !== app) {
         app.prepend(thumbHover);
@@ -1260,6 +1282,7 @@ function renderPage() {
 
     initDefaultAudioContext();
 }
+
 
 // =========================
 // SETTINGS INPUT SYNC
@@ -1287,6 +1310,12 @@ document.addEventListener("input", event => {
 document.addEventListener("click", event => {
     const target = event.target;
 
+    if (target.closest(".summary-func-btn") && !target.closest("button.auto-play-last-type, button.auto-play-full, button.shuffle-btn")) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+    }
+
     const autoPlayLastTypeBtn = target.closest("button.auto-play-last-type");
     if (autoPlayLastTypeBtn) {
         event.preventDefault();
@@ -1295,7 +1324,7 @@ document.addEventListener("click", event => {
         return;
     }
 
-    const autoPlayFullBtn = target.closest("button.auto-play-full, button.auto-play-all");
+    const autoPlayFullBtn = target.closest("button.auto-play-full");
     if (autoPlayFullBtn) {
         event.preventDefault();
         event.stopPropagation();
