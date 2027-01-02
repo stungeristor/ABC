@@ -527,7 +527,7 @@ button.auto-play-last-type.active::after,
 
 button.auto-play-full.active::after,
 button.auto-play-last-type.active::after {
-    bottom: 2px;
+    bottom: 12px;
 }
 
 @keyframes blink {
