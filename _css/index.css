@@ -609,10 +609,8 @@ button.auto-play-last-type.active::after {
 
 #thumb-hover {
     position: absolute;
-    max-width: 300px;
-    min-width: 180px;
     border: 1px solid var(--border-focus);
-    border-radius: 5px;
+    border-radius: 0 0 5px 5px;
     aspect-ratio: 1.5;
     background: transparent;
     background-size: cover;
@@ -622,20 +620,13 @@ button.auto-play-last-type.active::after {
     display: none;
     pointer-events: none;
 
-    scroll-margin-top: 92px;
+    scroll-margin-top: 120px;
     scroll-margin-bottom: 68px;
 }
-/* 
-#thumb-hover.playing {
-    border: 2px solid crimson;
-} */
 
-#thumb-hover.top-view {
-    border-top-right-radius: 0;
-}
-
-#thumb-hover.bottom-view {
+.full-word.stick-thumb-on {
     border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
 }
 
 .wide-audio-control {

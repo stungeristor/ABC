@@ -311,6 +311,7 @@ function getSegmentRange(timestamps, index) {
 // =========================
 
 let lastImageUrl;
+let lastFullWord;
 
 async function showThumbHover(word, packName, audioBtn) {
     const thumbHover = document.querySelector("#thumb-hover");
@@ -329,11 +330,6 @@ async function showThumbHover(word, packName, audioBtn) {
         return;
     }
 
-    const targetAudioBtn = fullWord.querySelector(".audio-btn");
-    if (!targetAudioBtn) {
-        hideThumbHover();
-        return;
-    }
 
     const details = audioBtn.closest("details");
     const summary = details?.querySelector("summary");
@@ -344,35 +340,21 @@ async function showThumbHover(word, packName, audioBtn) {
 
     const applyThumbPosition = () => {
         const fullWordRect = fullWord.getBoundingClientRect();
-        const targetAudioBtnRect = targetAudioBtn.getBoundingClientRect();
-        const summaryRect = summary.getBoundingClientRect();
+        const targetAudioBtnRect = audioBtn.getBoundingClientRect();
 
         const scrollY = window.scrollY;
         const scrollX = window.scrollX;
 
-        const width = targetAudioBtnRect.right - fullWordRect.left;
-        const clampedWidth = Math.min(300, Math.max(180, width));
-        const estimatedHeight = clampedWidth / 1.5;
-
-        const spaceTop = fullWordRect.bottom - summaryRect.bottom;
-        const useTopView = spaceTop < estimatedHeight;
-
         thumbHover.style.left = `${fullWordRect.left + scrollX}px`;
-        thumbHover.style.width = `${width}px`;
+        thumbHover.style.top = `${fullWordRect.bottom + scrollY - 1}px`;
+        thumbHover.style.width = `${fullWordRect.width}px`;
 
-        if (useTopView) {
-            thumbHover.style.top = `${fullWordRect.top + scrollY}px`;
-            thumbHover.style.transform = "none";
-
-            thumbHover.classList.add("top-view");
-            thumbHover.classList.remove("bottom-view");
-        } else {
-            thumbHover.style.top = `${fullWordRect.bottom + scrollY - estimatedHeight}px`;
-            thumbHover.style.transform = "none";
-
-            thumbHover.classList.remove("top-view");
-            thumbHover.classList.add("bottom-view");
+        if(lastFullWord) {
+            lastFullWord.classList.remove("stick-thumb-on");
         }
+
+        fullWord.classList.add("stick-thumb-on");
+        lastFullWord = fullWord;
     };
 
     const ensureThumbInView = () => {
@@ -438,6 +420,9 @@ async function showThumbHover(word, packName, audioBtn) {
 function hideThumbHover() {
     const thumbHover = document.querySelector("#thumb-hover");
     if (!thumbHover) return;
+    if (lastFullWord) {
+        lastFullWord.classList.remove("stick-thumb-on");
+    }
     thumbHover.style.display = "none";
 }
 
